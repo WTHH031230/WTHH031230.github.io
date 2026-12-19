@@ -372,17 +372,23 @@
 
     /* Editorial Sections */
     section.block {
-      padding: 56px 0;
+      padding: 46px 0;
       border-top: 1px solid var(--rule);
       scroll-margin-top: 72px;
     }
     .sec-head {
       display: flex;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
       flex-wrap: wrap;
-      gap: 16px;
-      margin-bottom: 30px;
+      gap: 14px 20px;
+      margin-bottom: 22px;
+    }
+    .sec-head-right {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px 20px;
     }
     .sec-title-group {
       display: flex;
@@ -402,6 +408,169 @@
       letter-spacing: -0.015em;
       color: var(--ink);
     }
+
+    /* Bounded Archival Scroll Viewports (keeps growing sections compact) */
+    .sub-head-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--rule);
+    }
+    .sub-head-row .sub-head {
+      margin-bottom: 0;
+      padding-bottom: 0;
+      border-bottom: none;
+    }
+    .vp-controls {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--ink-muted);
+    }
+    .vp-controls.is-static { display: none; }
+    .vp-hint {
+      letter-spacing: 0.04em;
+      margin-right: 4px;
+      color: var(--ink-faint);
+    }
+    .vp-btn {
+      width: 24px;
+      height: 24px;
+      border: 1px solid var(--rule);
+      background: var(--paper-card);
+      color: var(--ink-body);
+      border-radius: 2px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 11.5px;
+      line-height: 1;
+      transition: border-color 0.16s ease, color 0.16s ease, opacity 0.16s ease;
+    }
+    .vp-btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .vp-btn:disabled {
+      opacity: 0.3;
+      cursor: default;
+    }
+    .vp-expand {
+      background: none;
+      border: none;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.04em;
+      color: var(--ink-muted);
+      cursor: pointer;
+      padding: 2px 3px;
+      margin-left: 3px;
+      border-bottom: 1px solid transparent;
+      transition: color 0.16s ease, border-color 0.16s ease;
+    }
+    .vp-expand:hover {
+      color: var(--accent);
+      border-bottom-color: rgba(161, 59, 45, 0.45);
+    }
+
+    .vp-shell {
+      position: relative;
+      border: 1px solid var(--rule);
+      background: var(--paper-card);
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .vp-shell::before,
+    .vp-shell::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 7px;
+      pointer-events: none;
+      z-index: 3;
+      opacity: 0;
+      transition: opacity 0.22s ease;
+    }
+    .vp-shell::before {
+      top: 0;
+      height: 24px;
+      background: linear-gradient(to bottom, var(--paper-card), rgba(252, 251, 248, 0));
+    }
+    .vp-shell::after {
+      bottom: 0;
+      height: 38px;
+      background: linear-gradient(to top, var(--paper-card) 14%, rgba(252, 251, 248, 0));
+    }
+    .vp-shell.can-up::before { opacity: 1; }
+    .vp-shell.can-down::after { opacity: 1; }
+    .vp-shell.expanded::before,
+    .vp-shell.expanded::after { opacity: 0; }
+
+    .vp-body {
+      overflow-y: auto;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+      -webkit-overflow-scrolling: touch;
+    }
+    .vp-body::-webkit-scrollbar { display: none; }
+    .vp-shell.expanded .vp-body {
+      max-height: none !important;
+      overflow-y: visible;
+    }
+
+    /* Always-visible minimal editorial scroll rail (works even on macOS auto-hide) */
+    .vp-rail {
+      position: absolute;
+      top: 10px;
+      bottom: 10px;
+      right: 4px;
+      width: 12px;
+      z-index: 4;
+      cursor: pointer;
+      display: none;
+      touch-action: none;
+    }
+    .vp-rail.active { display: block; }
+    .vp-rail::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      right: 3px;
+      width: 2.5px;
+      border-radius: 99px;
+      background: rgba(27, 25, 23, 0.07);
+    }
+    .vp-thumb {
+      position: absolute;
+      right: 3px;
+      top: 0;
+      width: 2.5px;
+      min-height: 24px;
+      border-radius: 99px;
+      background: #BEB29E;
+      transition: background 0.16s ease, width 0.16s ease, right 0.16s ease;
+    }
+    .vp-rail:hover .vp-thumb,
+    .vp-rail.dragging .vp-thumb {
+      width: 4px;
+      right: 2.25px;
+      background: var(--accent);
+    }
+
+    .vp-body--news { max-height: 242px; padding: 6px 24px 6px 20px; }
+    .vp-body--pubs { max-height: 548px; padding: 6px 28px 6px 24px; }
+    .vp-body--exp  { max-height: 266px; padding: 16px 24px 16px 20px; }
+    .vp-body--edu  { min-height: 266px; padding: 16px 20px; }
+    .vp-body--pres { max-height: 236px; min-height: 236px; padding: 16px 24px 16px 20px; }
+    .vp-body--hon  { max-height: 236px; padding: 12px 24px 12px 20px; }
 
     /* 01 · News Ledger */
     .news-list {
@@ -471,15 +640,15 @@
     }
     .pub-card {
       display: grid;
-      grid-template-columns: 248px minmax(0, 1fr);
-      gap: 32px;
-      padding: 28px 0;
+      grid-template-columns: 240px minmax(0, 1fr);
+      gap: 28px;
+      padding: 22px 0;
       border-bottom: 1px solid var(--rule);
       align-items: start;
       transition: opacity 0.2s ease;
     }
-    .pub-card:first-child { padding-top: 6px; }
-    .pub-card:last-child { border-bottom: none; padding-bottom: 4px; }
+    .pub-card:first-child { padding-top: 16px; }
+    .pub-card:last-child { border-bottom: none; padding-bottom: 18px; }
     .pub-card.hidden { display: none; }
 
     .pub-thumb {
@@ -801,8 +970,12 @@
       .pub-thumb { max-width: 440px; }
       .two-col {
         grid-template-columns: 1fr;
-        gap: 40px;
+        gap: 34px;
       }
+      .vp-body--news { padding: 6px 14px; }
+      .vp-body--pubs { max-height: 600px; padding: 6px 16px; }
+      .vp-body--edu, .vp-body--pres { min-height: auto; }
+      .vp-hint { display: none; }
     }
     @media (max-width: 580px) {
       .brand .cn { display: none; }
@@ -904,27 +1077,61 @@
           <span class="sec-num">01</span>
           <h2>News</h2>
         </div>
+        <div class="vp-controls" data-vp-ctrl="news">
+          <span class="vp-hint">11 items · scroll</span>
+          <button class="vp-btn" type="button" data-vp-dir="up" aria-label="Scroll news up">↑</button>
+          <button class="vp-btn" type="button" data-vp-dir="down" aria-label="Scroll news down">↓</button>
+          <button class="vp-expand" type="button" data-vp-expand>Expand</button>
+        </div>
       </div>
-      <div class="news-list">
-        <div class="news-item">
-          <span class="news-date">2026.12</span>
-          <div class="news-text"><a href="https://wthh031230.github.io/VASP/" target="_blank" rel="noopener"><strong>VASP</strong></a> has been accepted to <span class="v-acc">ICLR 2027</span>! Code, benchmarks, and drop-in Agent Skills are open source.</div>
-        </div>
-        <div class="news-item">
-          <span class="news-date">2026.12</span>
-          <div class="news-text">Presented <a href="https://wthh031230.github.io/SphereFlow/" target="_blank" rel="noopener"><strong>SphereFlow</strong></a> at <span class="v-acc">NeurIPS 2026</span> in Sydney; live <a href="https://huggingface.co/spaces/WTHH031230/sphereflow-04414" target="_blank" rel="noopener">ZeroGPU Demo</a> is online on Hugging Face Spaces.</div>
-        </div>
-        <div class="news-item">
-          <span class="news-date">2026.09</span>
-          <div class="news-text">Started my Ph.D. in Biomedical Engineering at <strong>PolyU</strong>, focusing on generative modeling for proteins.</div>
-        </div>
-        <div class="news-item">
-          <span class="news-date">2026.07</span>
-          <div class="news-text">Two co-authored papers (<strong>Beyond Time Shifts</strong> and <strong>Progression as Latent Drift</strong>) accepted to <span class="v-acc">ECCV 2026</span>.</div>
-        </div>
-        <div class="news-item">
-          <span class="news-date">2025.06</span>
-          <div class="news-text"><a href="https://arxiv.org/abs/2506.04956" target="_blank" rel="noopener"><strong>FEAT</strong></a> received <span class="v-acc">Early Accept (Top 9%)</span> at <strong>MICCAI 2025</strong>.</div>
+      <div class="vp-shell" data-vp="news">
+        <div class="vp-body vp-body--news">
+          <div class="news-list">
+            <div class="news-item">
+              <span class="news-date">2026.12</span>
+              <div class="news-text"><a href="https://wthh031230.github.io/VASP/" target="_blank" rel="noopener"><strong>VASP</strong></a> has been accepted to <span class="v-acc">ICLR 2027</span>! Code, benchmarks, and drop-in Agent Skills are open source.</div>
+            </div>
+            <div class="news-item">
+              <span class="news-date">2026.12</span>
+              <div class="news-text">Presented <a href="https://wthh031230.github.io/SphereFlow/" target="_blank" rel="noopener"><strong>SphereFlow</strong></a> at <strong>NeurIPS 2026</strong> in Sydney; live <a href="https://huggingface.co/spaces/WTHH031230/sphereflow-04414" target="_blank" rel="noopener">ZeroGPU Demo</a> is online on Hugging Face Spaces.</div>
+            </div>
+            <div class="news-item">
+              <span class="news-date">2026.12</span>
+              <div class="news-text">Released preprint <a href="https://arxiv.org/abs/2612.12645" target="_blank" rel="noopener"><strong>UniEM</strong></a> on arXiv.</div>
+            </div>
+            <div class="news-item">
+              <span class="news-date">2026.11</span>
+              <div class="news-text">Released preprints and open-source code for <a href="https://arxiv.org/abs/2611.36048" target="_blank" rel="noopener"><strong>VASP</strong></a> and <a href="https://arxiv.org/abs/2611.04414" target="_blank" rel="noopener"><strong>SphereFlow</strong></a> on arXiv &amp; GitHub.</div>
+            </div>
+            <div class="news-item">
+              <span class="news-date">2026.09</span>
+              <div class="news-text"><a href="https://wthh031230.github.io/SphereFlow/" target="_blank" rel="noopener"><strong>SphereFlow</strong></a> has been accepted to <span class="v-acc">NeurIPS 2026</span>!</div>
+            </div>
+            <div class="news-item">
+              <span class="news-date">2026.09</span>
+              <div class="news-text">Started my Ph.D. at <strong>The Hong Kong Polytechnic University (PolyU)</strong>, focusing on generative modeling for proteins.</div>
+            </div>
+            <div class="news-item">
+              <span class="news-date">2026.06</span>
+              <div class="news-text">Two co-authored papers (<a href="https://arxiv.org/abs/2607.09091" target="_blank" rel="noopener"><strong>Beyond Time Shifts</strong></a> and <a href="https://arxiv.org/abs/2607.08270" target="_blank" rel="noopener"><strong>Progression as Latent Drift</strong></a>) have been accepted to <span class="v-acc">ECCV 2026</span>!</div>
+            </div>
+            <div class="news-item">
+              <span class="news-date">2026.06</span>
+              <div class="news-text">Received my B.E. degree from <strong>Beihang University (BUAA)</strong>.</div>
+            </div>
+            <div class="news-item">
+              <span class="news-date">2026.05</span>
+              <div class="news-text">Released preprint <a href="https://arxiv.org/abs/2605.18396" target="_blank" rel="noopener"><strong>NEWTON</strong></a> on agentic planning for physically grounded video generation.</div>
+            </div>
+            <div class="news-item">
+              <span class="news-date">2025.09</span>
+              <div class="news-text">Presented <a href="https://arxiv.org/abs/2506.04956" target="_blank" rel="noopener"><strong>FEAT</strong></a> at <strong>MICCAI 2025</strong> in Daejeon, South Korea.</div>
+            </div>
+            <div class="news-item">
+              <span class="news-date">2025.05</span>
+              <div class="news-text"><a href="https://arxiv.org/abs/2506.04956" target="_blank" rel="noopener"><strong>FEAT</strong></a> received <span class="v-acc">Early Accept (Top 9%)</span> at <strong>MICCAI 2025</strong>!</div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -936,15 +1143,24 @@
           <span class="sec-num">02</span>
           <h2>Publications</h2>
         </div>
-        <div class="pub-filters" role="tablist" aria-label="Filter publications">
-          <button class="pf-btn active" type="button" data-filter="all">All (7)</button>
-          <button class="pf-btn" type="button" data-filter="first">First Author (3)</button>
-          <button class="pf-btn" type="button" data-filter="gen">Diffusion &amp; Generative</button>
-          <button class="pf-btn" type="button" data-filter="agent">Agents &amp; Multimodal</button>
+        <div class="sec-head-right">
+          <div class="pub-filters" role="tablist" aria-label="Filter publications">
+            <button class="pf-btn active" type="button" data-filter="all">All (7)</button>
+            <button class="pf-btn" type="button" data-filter="first">First Author (3)</button>
+            <button class="pf-btn" type="button" data-filter="gen">Diffusion &amp; Generative</button>
+            <button class="pf-btn" type="button" data-filter="agent">Agents &amp; Multimodal</button>
+          </div>
+          <div class="vp-controls" data-vp-ctrl="pubs">
+            <button class="vp-btn" type="button" data-vp-dir="up" aria-label="Scroll publications up">↑</button>
+            <button class="vp-btn" type="button" data-vp-dir="down" aria-label="Scroll publications down">↓</button>
+            <button class="vp-expand" type="button" data-vp-expand>Expand</button>
+          </div>
         </div>
       </div>
 
-      <div class="pub-list" id="pubList">
+      <div class="vp-shell" data-vp="pubs">
+        <div class="vp-body vp-body--pubs">
+          <div class="pub-list" id="pubList">
         <!-- 1. VASP -->
         <article class="pub-card" data-tags="first agent">
           <div class="pub-thumb" data-full="assets/papers/vasp_full.webp" data-cap="VASP (ICLR 2027) — Self-generated from its own paper PDF via VASP Agent Skills.">
@@ -1171,6 +1387,8 @@
             </div>
           </div>
         </article>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -1185,53 +1403,70 @@
 
       <div class="two-col">
         <div>
-          <h3 class="sub-head">Education</h3>
-          <div class="ledger">
-            <div class="ledger-row">
-              <div class="lr-top">
-                <span class="lr-org">The Hong Kong Polytechnic University</span>
-                <span class="lr-date">2026.09 – Present</span>
+          <div class="sub-head-row">
+            <h3 class="sub-head">Education</h3>
+          </div>
+          <div class="vp-shell">
+            <div class="vp-body vp-body--edu">
+              <div class="ledger">
+                <div class="ledger-row">
+                  <div class="lr-top">
+                    <span class="lr-org">The Hong Kong Polytechnic University</span>
+                    <span class="lr-date">2026.09 – Present</span>
+                  </div>
+                  <div class="lr-role">Ph.D. in Biomedical Engineering · BEST</div>
+                  <div class="lr-note">Advisor: <a href="https://emma-sjwang.github.io/" target="_blank" rel="noopener">Prof. Shujun Wang</a> · Focusing on generative modeling for proteins.</div>
+                </div>
+                <div class="ledger-row">
+                  <div class="lr-top">
+                    <span class="lr-org">Beihang University (BUAA)</span>
+                    <span class="lr-date">2022.09 – 2026.06</span>
+                  </div>
+                  <div class="lr-role">B.E. in Biomedical Engineering</div>
+                  <div class="lr-note">GPA 3.79 / 4.0 (91.03 / 100 · Rank 8 / 64).</div>
+                </div>
               </div>
-              <div class="lr-role">Ph.D. in Biomedical Engineering · BEST</div>
-              <div class="lr-note">Advisor: <a href="https://emma-sjwang.github.io/" target="_blank" rel="noopener">Prof. Shujun Wang</a> · Focusing on generative modeling for proteins.</div>
-            </div>
-            <div class="ledger-row">
-              <div class="lr-top">
-                <span class="lr-org">Beihang University (BUAA)</span>
-                <span class="lr-date">2022.09 – 2026.06</span>
-              </div>
-              <div class="lr-role">B.E. in Biomedical Engineering</div>
-              <div class="lr-note">GPA 3.79 / 4.0 (91.03 / 100 · Rank 8 / 64).</div>
             </div>
           </div>
         </div>
 
         <div>
-          <h3 class="sub-head">Research &amp; Industry</h3>
-          <div class="ledger">
-            <div class="ledger-row">
-              <div class="lr-top">
-                <span class="lr-org">DP Technology</span>
-                <span class="lr-date">2026.04 – Present</span>
-              </div>
-              <div class="lr-role">Algorithm Engineer Intern</div>
-              <div class="lr-note">Agentic AI and AIGC for AI4Science.</div>
+          <div class="sub-head-row">
+            <h3 class="sub-head">Research &amp; Industry</h3>
+            <div class="vp-controls" data-vp-ctrl="exp">
+              <button class="vp-btn" type="button" data-vp-dir="up" aria-label="Scroll experience up">↑</button>
+              <button class="vp-btn" type="button" data-vp-dir="down" aria-label="Scroll experience down">↓</button>
+              <button class="vp-expand" type="button" data-vp-expand>Expand</button>
             </div>
-            <div class="ledger-row">
-              <div class="lr-top">
-                <span class="lr-org">SANY &amp; ROOTCLOUD (IROOTECH)</span>
-                <span class="lr-date">2025.10 – 2026.04</span>
+          </div>
+          <div class="vp-shell" data-vp="exp">
+            <div class="vp-body vp-body--exp">
+              <div class="ledger">
+                <div class="ledger-row">
+                  <div class="lr-top">
+                    <span class="lr-org">DP Technology</span>
+                    <span class="lr-date">2026.04 – Present</span>
+                  </div>
+                  <div class="lr-role">Algorithm Engineer Intern</div>
+                  <div class="lr-note">Agentic AI and AIGC for AI4Science.</div>
+                </div>
+                <div class="ledger-row">
+                  <div class="lr-top">
+                    <span class="lr-org">SANY &amp; ROOTCLOUD (IROOTECH)</span>
+                    <span class="lr-date">2025.10 – 2026.04</span>
+                  </div>
+                  <div class="lr-role">Algorithm Engineer Intern</div>
+                  <div class="lr-note">Multimodal generative modeling and evaluation frameworks.</div>
+                </div>
+                <div class="ledger-row">
+                  <div class="lr-top">
+                    <span class="lr-org">Hong Kong Baptist University</span>
+                    <span class="lr-date">2025.08 – 2025.10</span>
+                  </div>
+                  <div class="lr-role">Research Assistant</div>
+                  <div class="lr-note">Generative video synthesis with <a href="https://guo-xiaoqing.github.io/" target="_blank" rel="noopener">Prof. Xiaoqing Guo</a> &amp; <a href="https://ycwu1997.github.io/eli/" target="_blank" rel="noopener">Dr. Yicheng Wu</a>.</div>
+                </div>
               </div>
-              <div class="lr-role">Algorithm Engineer Intern</div>
-              <div class="lr-note">Multimodal generative modeling and evaluation frameworks.</div>
-            </div>
-            <div class="ledger-row">
-              <div class="lr-top">
-                <span class="lr-org">Hong Kong Baptist University</span>
-                <span class="lr-date">2025.08 – 2025.10</span>
-              </div>
-              <div class="lr-role">Research Assistant</div>
-              <div class="lr-note">Generative video synthesis with <a href="https://guo-xiaoqing.github.io/" target="_blank" rel="noopener">Prof. Xiaoqing Guo</a> &amp; <a href="https://ycwu1997.github.io/eli/" target="_blank" rel="noopener">Dr. Yicheng Wu</a>.</div>
             </div>
           </div>
         </div>
@@ -1249,54 +1484,92 @@
 
       <div class="two-col">
         <div>
-          <h3 class="sub-head">Conference Presentations</h3>
-          <div class="ledger">
-            <div class="ledger-row">
-              <div class="lr-top">
-                <span class="lr-org">ICLR 2027 · San Francisco</span>
-                <span class="lr-date">Apr. 2027</span>
-              </div>
-              <div class="lr-note">Poster · VASP: Visual-Anchored Agent for Scientific Poster Generation</div>
+          <div class="sub-head-row">
+            <h3 class="sub-head">Conference Presentations</h3>
+            <div class="vp-controls" data-vp-ctrl="pres">
+              <button class="vp-btn" type="button" data-vp-dir="up" aria-label="Scroll presentations up">↑</button>
+              <button class="vp-btn" type="button" data-vp-dir="down" aria-label="Scroll presentations down">↓</button>
+              <button class="vp-expand" type="button" data-vp-expand>Expand</button>
             </div>
-            <div class="ledger-row">
-              <div class="lr-top">
-                <span class="lr-org">NeurIPS 2026 · Sydney</span>
-                <span class="lr-date">Dec. 2026</span>
+          </div>
+          <div class="vp-shell" data-vp="pres">
+            <div class="vp-body vp-body--pres">
+              <div class="ledger">
+                <div class="ledger-row">
+                  <div class="lr-top">
+                    <span class="lr-org">ICLR 2027 · San Francisco</span>
+                    <span class="lr-date">Apr. 2027</span>
+                  </div>
+                  <div class="lr-note">Poster · VASP: Visual-Anchored Agent for Scientific Poster Generation</div>
+                </div>
+                <div class="ledger-row">
+                  <div class="lr-top">
+                    <span class="lr-org">NeurIPS 2026 · Sydney</span>
+                    <span class="lr-date">Dec. 2026</span>
+                  </div>
+                  <div class="lr-note">Poster · SphereFlow: Missing Modality Imputation via Geometric Transport on Hypersphere</div>
+                </div>
+                <div class="ledger-row">
+                  <div class="lr-top">
+                    <span class="lr-org">MICCAI 2025 · Daejeon</span>
+                    <span class="lr-date">Sep. 2025</span>
+                  </div>
+                  <div class="lr-note">Poster · FEAT: Full-Dimensional Efficient Attention Transformer for Medical Video Generation</div>
+                </div>
               </div>
-              <div class="lr-note">Poster · SphereFlow: Missing Modality Imputation via Geometric Transport on Hypersphere</div>
-            </div>
-            <div class="ledger-row">
-              <div class="lr-top">
-                <span class="lr-org">MICCAI 2025 · Daejeon</span>
-                <span class="lr-date">Sep. 2025</span>
-              </div>
-              <div class="lr-note">Poster · FEAT: Full-Dimensional Efficient Attention Transformer for Medical Video Generation</div>
             </div>
           </div>
         </div>
 
         <div>
-          <h3 class="sub-head">Selected Honors</h3>
-          <div class="honor-list">
-            <div class="honor-row">
-              <span><strong>Chinese National Scholarship</strong></span>
-              <span class="honor-yr">2023</span>
+          <div class="sub-head-row">
+            <h3 class="sub-head">Selected Honors</h3>
+            <div class="vp-controls" data-vp-ctrl="hon">
+              <button class="vp-btn" type="button" data-vp-dir="up" aria-label="Scroll honors up">↑</button>
+              <button class="vp-btn" type="button" data-vp-dir="down" aria-label="Scroll honors down">↓</button>
+              <button class="vp-expand" type="button" data-vp-expand>Expand</button>
             </div>
-            <div class="honor-row">
-              <span><strong>First Prize</strong>, China National Undergraduate Mathematics Competition</span>
-              <span class="honor-yr">2023</span>
-            </div>
-            <div class="honor-row">
-              <span><strong>Third Prize</strong>, "Challenge Cup" National Entrepreneurship Competition</span>
-              <span class="honor-yr">2024</span>
-            </div>
-            <div class="honor-row">
-              <span><strong>Second &amp; Third Prize</strong>, National BME Innovation Design Competition</span>
-              <span class="honor-yr">2024</span>
-            </div>
-            <div class="honor-row">
-              <span><strong>Grand Prize Scholarships</strong>, Academic Excellence &amp; Competitions (BUAA)</span>
-              <span class="honor-yr">2023–2024</span>
+          </div>
+          <div class="vp-shell" data-vp="hon">
+            <div class="vp-body vp-body--hon">
+              <div class="honor-list">
+                <div class="honor-row">
+                  <span><strong>Chinese National Scholarship</strong></span>
+                  <span class="honor-yr">2023.12</span>
+                </div>
+                <div class="honor-row">
+                  <span><strong>First Prize</strong>, China National Undergraduate Mathematics Competition</span>
+                  <span class="honor-yr">2023.12</span>
+                </div>
+                <div class="honor-row">
+                  <span><strong>Third Prize</strong>, "Challenge Cup" QinChuangYuan National Entrepreneurship Competition</span>
+                  <span class="honor-yr">2024.12</span>
+                </div>
+                <div class="honor-row">
+                  <span><strong>Second Prize</strong>, National College Students BME Innovation Design Competition</span>
+                  <span class="honor-yr">2024.07</span>
+                </div>
+                <div class="honor-row">
+                  <span><strong>Third Prize</strong>, National College Students BME Innovation Design Competition (Team Leader)</span>
+                  <span class="honor-yr">2024.07</span>
+                </div>
+                <div class="honor-row">
+                  <span><strong>Second &amp; Third Prize</strong>, China Int'l College Students Innovation &amp; Entrepreneurship Competition, Beijing</span>
+                  <span class="honor-yr">2024.09</span>
+                </div>
+                <div class="honor-row">
+                  <span><strong>First Prize</strong>, Beijing Municipal Undergraduate Mathematics Competition</span>
+                  <span class="honor-yr">2023.12</span>
+                </div>
+                <div class="honor-row">
+                  <span><strong>Grand Prize Scholarships</strong>, Academic Excellence &amp; Academic Competitions (BUAA)</span>
+                  <span class="honor-yr">2023–2024</span>
+                </div>
+                <div class="honor-row">
+                  <span><strong>Second &amp; Third Prize</strong>, Main Track, BUAA "Fengru Cup" Competition</span>
+                  <span class="honor-yr">2024.06</span>
+                </div>
+              </div>
             </div>
           </div>
           <a class="cv-more" href="assets/CV_Huihan_Wang.pdf" target="_blank" rel="noopener">Full list in CV ↗</a>
@@ -1329,7 +1602,122 @@
       window.__toastT = setTimeout(() => toast.classList.remove('show'), 2200);
     });
 
-    // 2. Publication filters
+    // 2. Bounded archival scroll viewports (syncs edge fades, thin draggable rail, ↑/↓ buttons & Expand)
+    const viewportControllers = [];
+    function syncViewport(id) {
+      const vp = viewportControllers.find(v => v.id === id);
+      if (vp) vp.sync();
+    }
+    document.querySelectorAll('[data-vp]').forEach(shell => {
+      const id = shell.dataset.vp;
+      const body = shell.querySelector('.vp-body');
+      const ctrl = document.querySelector(`[data-vp-ctrl="${id}"]`);
+      if (!body || !ctrl) return;
+      const upBtn = ctrl.querySelector('[data-vp-dir="up"]');
+      const dnBtn = ctrl.querySelector('[data-vp-dir="down"]');
+      const expBtn = ctrl.querySelector('[data-vp-expand]');
+
+      // Inject sleek always-visible editorial scroll rail
+      const rail = document.createElement('div');
+      rail.className = 'vp-rail';
+      rail.setAttribute('aria-hidden', 'true');
+      const thumb = document.createElement('div');
+      thumb.className = 'vp-thumb';
+      rail.appendChild(thumb);
+      shell.appendChild(rail);
+
+      function sync() {
+        const isExpanded = shell.classList.contains('expanded');
+        if (isExpanded) {
+          ctrl.classList.remove('is-static');
+          shell.classList.remove('can-up', 'can-down');
+          rail.classList.remove('active');
+          if (upBtn) upBtn.style.display = 'none';
+          if (dnBtn) dnBtn.style.display = 'none';
+          return;
+        }
+        if (upBtn) upBtn.style.display = '';
+        if (dnBtn) dnBtn.style.display = '';
+        const maxScroll = body.scrollHeight - body.clientHeight;
+        const overflow = maxScroll > 4;
+        ctrl.classList.toggle('is-static', !overflow);
+        rail.classList.toggle('active', overflow);
+        if (!overflow) {
+          shell.classList.remove('can-up', 'can-down');
+          return;
+        }
+        const atTop = body.scrollTop <= 2;
+        const atBottom = body.scrollTop >= maxScroll - 2;
+        shell.classList.toggle('can-up', !atTop);
+        shell.classList.toggle('can-down', !atBottom);
+        if (upBtn) upBtn.disabled = atTop;
+        if (dnBtn) dnBtn.disabled = atBottom;
+
+        const trackH = rail.clientHeight || Math.max(40, body.clientHeight - 20);
+        const thumbH = Math.max(26, Math.round(trackH * (body.clientHeight / body.scrollHeight)));
+        const maxThumbY = Math.max(0, trackH - thumbH);
+        const thumbY = maxScroll > 0 ? Math.round((body.scrollTop / maxScroll) * maxThumbY) : 0;
+        thumb.style.height = thumbH + 'px';
+        thumb.style.transform = `translateY(${thumbY}px)`;
+      }
+
+      // Support click & drag directly on the thin scroll rail
+      let draggingRail = false, dragStartY = 0, dragStartScroll = 0;
+      rail.addEventListener('pointerdown', e => {
+        const rect = rail.getBoundingClientRect();
+        const maxScroll = body.scrollHeight - body.clientHeight;
+        if (maxScroll <= 0) return;
+        const thumbRect = thumb.getBoundingClientRect();
+        if (e.clientY < thumbRect.top || e.clientY > thumbRect.bottom) {
+          const ratio = Math.max(0, Math.min(1, (e.clientY - rect.top - thumbRect.height / 2) / Math.max(1, rect.height - thumbRect.height)));
+          body.scrollTop = ratio * maxScroll;
+        }
+        draggingRail = true;
+        dragStartY = e.clientY;
+        dragStartScroll = body.scrollTop;
+        body.style.scrollBehavior = 'auto';
+        rail.classList.add('dragging');
+        rail.setPointerCapture(e.pointerId);
+      });
+      rail.addEventListener('pointermove', e => {
+        if (!draggingRail) return;
+        const rect = rail.getBoundingClientRect();
+        const maxScroll = body.scrollHeight - body.clientHeight;
+        const avail = Math.max(1, rect.height - thumb.offsetHeight);
+        body.scrollTop = Math.max(0, Math.min(maxScroll, dragStartScroll + ((e.clientY - dragStartY) / avail) * maxScroll));
+      });
+      const stopRailDrag = () => {
+        if (!draggingRail) return;
+        draggingRail = false;
+        body.style.scrollBehavior = '';
+        rail.classList.remove('dragging');
+      };
+      rail.addEventListener('pointerup', stopRailDrag);
+      rail.addEventListener('pointercancel', stopRailDrag);
+
+      const stepScroll = dir => {
+        const step = Math.max(120, Math.round(body.clientHeight * 0.72));
+        body.scrollBy({ top: dir * step, behavior: 'smooth' });
+      };
+      if (upBtn) upBtn.addEventListener('click', () => stepScroll(-1));
+      if (dnBtn) dnBtn.addEventListener('click', () => stepScroll(1));
+      if (expBtn) {
+        expBtn.addEventListener('click', () => {
+          const expanded = shell.classList.toggle('expanded');
+          expBtn.textContent = expanded ? 'Collapse' : 'Expand';
+          if (!expanded) body.scrollTop = 0;
+          sync();
+        });
+      }
+      body.addEventListener('scroll', sync, { passive: true });
+      if (window.ResizeObserver) new ResizeObserver(sync).observe(body);
+      viewportControllers.push({ id, body, sync });
+      sync();
+    });
+    window.addEventListener('resize', () => viewportControllers.forEach(v => v.sync()));
+    window.addEventListener('load', () => viewportControllers.forEach(v => v.sync()));
+
+    // 3. Publication filters
     const filterBtns = document.querySelectorAll('.pf-btn');
     const pubCards = document.querySelectorAll('.pub-card');
     filterBtns.forEach(btn => {
@@ -1341,14 +1729,20 @@
           const tags = (card.dataset.tags || '').split(' ');
           card.classList.toggle('hidden', f !== 'all' && !tags.includes(f));
         });
+        const pubVp = viewportControllers.find(v => v.id === 'pubs');
+        if (pubVp) {
+          pubVp.body.scrollTop = 0;
+          requestAnimationFrame(() => pubVp.sync());
+        }
       });
     });
 
-    // 3. Inline BibTeX toggles + copy
+    // 4. Inline BibTeX toggles + copy
     document.querySelectorAll('.bib-toggle').forEach(btn => {
       btn.addEventListener('click', () => {
         const drawer = btn.closest('.pub-body').querySelector('.bib-drawer');
         drawer.classList.toggle('open');
+        requestAnimationFrame(() => syncViewport('pubs'));
       });
     });
     document.querySelectorAll('.bib-copy').forEach(btn => {
