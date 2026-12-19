@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Huihan Wang — Ph.D. Student, PolyU</title>
-  <meta name="description" content="Huihan Wang (王绘涵) — Ph.D. student at The Hong Kong Polytechnic University. Generative modeling, representation geometry, multimodal agents, and AI for Science.">
+  <meta name="description" content="Huihan Wang (王绘涵) — Ph.D. student at The Hong Kong Polytechnic University. Diffusion models, flow matching, generative AI, multimodal agents, and AI4Science.">
   <meta property="og:title" content="Huihan Wang — Ph.D. Student, PolyU">
-  <meta property="og:description" content="Generative modeling, representation geometry, multimodal agents, and AI for Science (ICLR 2027, NeurIPS 2026, ECCV 2026, MICCAI 2025).">
+  <meta property="og:description" content="Diffusion models, flow matching, generative AI, multimodal agents, and AI4Science (ICLR 2027, NeurIPS 2026, ECCV 2026, MICCAI 2025).">
   <meta property="og:image" content="https://wthh031230.github.io/assets/portrait.jpg">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='12' fill='%231B1917'/><text x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='Georgia,serif' font-size='30' font-style='italic' fill='%23F7F4EE'>H</text></svg>">
   <style>
@@ -843,8 +843,7 @@
             Previously, I received my B.E. in Biomedical Engineering from <strong>Beihang University (BUAA)</strong>.
           </p>
           <p>
-            My research explores <em>generative modeling, representation geometry, and multimodal agents for science</em> —
-            spanning medical imaging, electron microscopy, and scientific communication.
+            My research centers on <em>diffusion models, flow matching, and generative AI</em> — developing principled methods across representation geometry, efficient generative architectures, and multimodal agents for <em>AI4Science</em>.
             Currently, my Ph.D. research focuses on <strong>generative modeling for proteins</strong>.
           </p>
         </div>
@@ -892,7 +891,7 @@
           </div>
           <div class="sphere-caption">
             <span class="sc-title">Geometry &amp; Transport</span>
-            <span class="sc-sub">Sᵈ⁻¹ chord · drag to rotate<br>anchored latent flows</span>
+            <span class="sc-sub">Sᵈ⁻¹ chord · drag to rotate<br>latent flow matching</span>
           </div>
         </div>
       </aside>
@@ -916,16 +915,16 @@
           <div class="news-text">Presented <a href="https://wthh031230.github.io/SphereFlow/" target="_blank" rel="noopener"><strong>SphereFlow</strong></a> at <span class="v-acc">NeurIPS 2026</span> in Sydney; live <a href="https://huggingface.co/spaces/WTHH031230/sphereflow-04414" target="_blank" rel="noopener">ZeroGPU Demo</a> is online on Hugging Face Spaces.</div>
         </div>
         <div class="news-item">
-          <span class="news-date">2026.12</span>
-          <div class="news-text">Released <a href="https://arxiv.org/abs/2612.12645" target="_blank" rel="noopener"><strong>UniEM</strong></a>, a unified framework for scalable quantitative electron microscopy analysis.</div>
-        </div>
-        <div class="news-item">
           <span class="news-date">2026.09</span>
           <div class="news-text">Started my Ph.D. in Biomedical Engineering at <strong>PolyU</strong>, focusing on generative modeling for proteins.</div>
         </div>
         <div class="news-item">
           <span class="news-date">2026.07</span>
           <div class="news-text">Two co-authored papers (<strong>Beyond Time Shifts</strong> and <strong>Progression as Latent Drift</strong>) accepted to <span class="v-acc">ECCV 2026</span>.</div>
+        </div>
+        <div class="news-item">
+          <span class="news-date">2025.06</span>
+          <div class="news-text"><a href="https://arxiv.org/abs/2506.04956" target="_blank" rel="noopener"><strong>FEAT</strong></a> received <span class="v-acc">Early Accept (Top 9%)</span> at <strong>MICCAI 2025</strong>.</div>
         </div>
       </div>
     </section>
@@ -940,8 +939,8 @@
         <div class="pub-filters" role="tablist" aria-label="Filter publications">
           <button class="pf-btn active" type="button" data-filter="all">All (7)</button>
           <button class="pf-btn" type="button" data-filter="first">First Author (3)</button>
+          <button class="pf-btn" type="button" data-filter="gen">Diffusion &amp; Generative</button>
           <button class="pf-btn" type="button" data-filter="agent">Agents &amp; Multimodal</button>
-          <button class="pf-btn" type="button" data-filter="science">Medical &amp; AI4Science</button>
         </div>
       </div>
 
@@ -982,7 +981,7 @@
         </article>
 
         <!-- 2. SphereFlow -->
-        <article class="pub-card" data-tags="first science">
+        <article class="pub-card" data-tags="first gen">
           <div class="pub-thumb" data-full="assets/papers/sphereflow_full.webp" data-cap="SphereFlow (NeurIPS 2026) — Short-range chord transport on a shared DINOv2 hypersphere.">
             <img src="assets/papers/sphereflow.webp" alt="SphereFlow geometric transport pipeline" loading="lazy">
             <span class="pub-thumb-hint">Inspect ↗</span>
@@ -994,7 +993,7 @@
             </div>
             <h3 class="pub-title"><a href="https://wthh031230.github.io/SphereFlow/" target="_blank" rel="noopener">SphereFlow: Missing Modality Imputation via Geometric Transport on Hypersphere</a></h3>
             <p class="pub-authors"><span class="me">Huihan Wang*</span>, Juncheng Wang*, Yuxiang Feng, Wenlong Hou, Guoqi Yu, Chao Xu, Yang Liu, Baigui Sun, Shujun Wang†</p>
-            <p class="pub-takeaway">Reframes cross-modal MRI/CT imputation as 2-step short-range chord transport on a shared hypersphere with manifold-expanded decoding, closing ~80% of the 3D tumor segmentation gap.</p>
+            <p class="pub-takeaway">Reframes missing-modality imputation as 2-step short-range chord transport on a shared self-supervised hypersphere with manifold-expanded decoding, yielding large gains in synthesis fidelity and downstream tasks.</p>
             <div class="pub-actions">
               <a class="p-act" href="https://arxiv.org/abs/2611.04414" target="_blank" rel="noopener">Paper</a>
               <a class="p-act" href="https://wthh031230.github.io/SphereFlow/" target="_blank" rel="noopener">Project</a>
@@ -1018,7 +1017,7 @@
         </article>
 
         <!-- 3. FEAT -->
-        <article class="pub-card" data-tags="first science">
+        <article class="pub-card" data-tags="first gen">
           <div class="pub-thumb" data-full="assets/papers/feat_full.webp" data-cap="FEAT (MICCAI 2025, Early Accept Top 9%) — Full-dimensional linear attention with pixel-level ResVGM guidance.">
             <img src="assets/papers/feat.webp" alt="FEAT architecture diagram" loading="lazy">
             <span class="pub-thumb-hint">Poster ↗</span>
@@ -1030,7 +1029,7 @@
             </div>
             <h3 class="pub-title"><a href="https://arxiv.org/abs/2506.04956" target="_blank" rel="noopener">FEAT: Full-Dimensional Efficient Attention Transformer for Medical Video Generation</a></h3>
             <p class="pub-authors"><span class="me">Huihan Wang</span>, Zhiwen Yang, Hui Zhang, Dan Zhao, Bingzheng Wei, Yan Xu†</p>
-            <p class="pub-takeaway">Linear-complexity spatial-temporal-channel Transformer with residual value guidance for realistic endoscopic video synthesis and downstream polyp classification.</p>
+            <p class="pub-takeaway">Introduces a linear-complexity full-dimensional (spatial–temporal–channel) attention Transformer with pixel-level residual value guidance for efficient high-fidelity video diffusion.</p>
             <div class="pub-actions">
               <a class="p-act" href="https://arxiv.org/abs/2506.04956" target="_blank" rel="noopener">Paper</a>
               <a class="p-act" href="https://github.com/Yaziwel/FEAT" target="_blank" rel="noopener">Code</a>
@@ -1082,8 +1081,8 @@
         </article>
 
         <!-- 5. Progression as Latent Drift -->
-        <article class="pub-card" data-tags="science">
-          <div class="pub-thumb" data-full="assets/papers/latent_drift_full.webp" data-cap="Progression as Latent Drift (ECCV 2026) — Generative world modeling for longitudinal Alzheimer's brain MRI forecasting.">
+        <article class="pub-card" data-tags="gen">
+          <div class="pub-thumb" data-full="assets/papers/latent_drift_full.webp" data-cap="Progression as Latent Drift (ECCV 2026) — Continuous latent drift modeling in a generative world model.">
             <img src="assets/papers/latent_drift.webp" alt="Progression as Latent Drift overview" loading="lazy">
             <span class="pub-thumb-hint">Inspect ↗</span>
           </div>
@@ -1093,7 +1092,7 @@
             </div>
             <h3 class="pub-title"><a href="https://arxiv.org/abs/2607.08270" target="_blank" rel="noopener">Progression as Latent Drift: Generative Forecasting of Slow-Evolving Pathologies</a></h3>
             <p class="pub-authors">Yuxiang Feng, Juncheng Wang, Chao Xu, Wenlong Hou, <span class="me">Huihan Wang</span>, Yijie Qian, Yang Liu, Baigui Sun, Yong Liu, Shujun Wang</p>
-            <p class="pub-takeaway">Models slow longitudinal Alzheimer's brain MRI progression as continuous latent drift in a generative world model.</p>
+            <p class="pub-takeaway">Formulates slow longitudinal evolution as continuous latent drift within a generative world model for long-horizon temporal forecasting.</p>
             <div class="pub-actions">
               <a class="p-act" href="https://arxiv.org/abs/2607.08270" target="_blank" rel="noopener">Paper</a>
               <a class="p-act" href="https://cutepkq.github.io/latent-drift/" target="_blank" rel="noopener">Project</a>
@@ -1114,7 +1113,7 @@
         </article>
 
         <!-- 6. NEWTON -->
-        <article class="pub-card" data-tags="agent">
+        <article class="pub-card" data-tags="gen agent">
           <div class="pub-thumb" data-full="assets/papers/newton_full.webp" data-cap="NEWTON (arXiv 2026) — Agentic planning with physics tools and Flow-GRPO for physically grounded video generation.">
             <img src="assets/papers/newton.webp" alt="NEWTON agentic video generation overview" loading="lazy">
             <span class="pub-thumb-hint">Inspect ↗</span>
@@ -1144,7 +1143,7 @@
         </article>
 
         <!-- 7. UniEM -->
-        <article class="pub-card" data-tags="science">
+        <article class="pub-card" data-tags="gen">
           <div class="pub-thumb" data-full="assets/papers/uniem_full.webp" data-cap="UniEM (arXiv 2026) — Scalable dataset curation, controllable EMGen synthesis, and generalist EMSeg segmentation.">
             <img src="assets/papers/uniem.webp" alt="UniEM electron microscopy framework" loading="lazy">
             <span class="pub-thumb-hint">Inspect ↗</span>
@@ -1232,7 +1231,7 @@
                 <span class="lr-date">2025.08 – 2025.10</span>
               </div>
               <div class="lr-role">Research Assistant</div>
-              <div class="lr-note">Contrast-enhanced ultrasound video synthesis with <a href="https://guo-xiaoqing.github.io/" target="_blank" rel="noopener">Prof. Xiaoqing Guo</a> &amp; <a href="https://ycwu1997.github.io/eli/" target="_blank" rel="noopener">Dr. Yicheng Wu</a>.</div>
+              <div class="lr-note">Generative video synthesis with <a href="https://guo-xiaoqing.github.io/" target="_blank" rel="noopener">Prof. Xiaoqing Guo</a> &amp; <a href="https://ycwu1997.github.io/eli/" target="_blank" rel="noopener">Dr. Yicheng Wu</a>.</div>
             </div>
           </div>
         </div>
